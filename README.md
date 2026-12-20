@@ -75,3 +75,19 @@ Deja los archivos en `binarios/<versión>/` con su `md5.txt`.
 ## Seguridad
 
 No hay ninguna contraseña ni WiFi escrita en el código. La WiFi del cliente y la llave de la báscula se guardan solo en la memoria de la placa. La conexión con el portal va siempre cifrada (solo `wss://`; las actualizaciones solo por `https://`) con los certificados raíz que trae la placa, y el portal guarda solo una huella de la llave. Si se cambia el servidor, la llave se borra y no se le manda al servidor nuevo.
+
+
+## Revisión de seguridad automática (gitleaks y Trivy)
+
+*Añadido el 20 de diciembre de 2026.*
+
+**Qué cambió:** en cada cambio que se sube, GitHub revisa este repo solo con dos herramientas gratuitas:
+- **gitleaks**: busca contraseñas, claves o tokens escritos en el código, en todo el historial.
+- **Trivy**: busca librerías con fallos de seguridad conocidos y configuraciones peligrosas (Dockerfile, docker-compose…).
+También corre cada lunes a las 6:17 am (Panamá) y a mano desde *Actions → Seguridad → Run workflow*. El resultado sale en español en el resumen de cada ejecución; el valor de una contraseña nunca se muestra.
+
+**Por qué:** para que una contraseña olvidada en el código o una librería con un fallo conocido se vean el mismo día, sin depender de que alguien se acuerde de revisar.
+
+**Pregunta y respuesta:** Juan preguntó si ya teníamos gitleaks y Trivy; se le propuso revisar los repos y dejarlos puestos para que revisen solos cada cambio. Respuesta de Juan (20-dic-2026): «Sí, por favor, déjalos listos en todos los software que estamos desarrollando».
+
+**Dónde se ajusta:** `.github/seguridad/ajustes.env` (qué bloquea y qué solo avisa) y `.github/seguridad/versiones.env` (versiones fijas con huella verificada). Explicación completa y qué hacer si sale en rojo: [`.github/seguridad/LEEME.md`](.github/seguridad/LEEME.md).
